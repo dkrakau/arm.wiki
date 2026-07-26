@@ -1,4 +1,4 @@
-Welcome to the wiki page. From here you can access diffrent project topics.
+Welcome to the wiki page. From here you can access different project topics.
 
 ## Topics
 - (Database structure)[https://github.com/dkrakau/wv/wiki/Database-structure]
