@@ -13,9 +13,9 @@ This page shows which APIs can be called to receive and process data from papers
 
 ## With registration
 
-| name                | description | link                              | note |
-| :---                | :---        | :---                              | :--- |
-| Springer Nature     | text        | ---                               | note |
-| IEEE Xplore         | text        | ---                               | note |
-| Elsevier/Scopus     | text        | https://www.scopus.com/pages/home | note |
-| ACM Digital Library | text        | https://dl.acm.org/               | note |
+| name                | description                                         | link                              | note |
+| :---                | :---                                                | :---                              | :--- |
+| Springer Nature     | Access to Springer journals                         | ---                               | note |
+| IEEE Xplore         | IEEE Technical & CS papers                          | ---                               | note |
+| Elsevier/Scopus     | Very extensive; institutional access often required | https://www.scopus.com/pages/home | note |
+| ACM Digital Library | CS-specific papers, conferences & journals          | https://dl.acm.org/               | note |
