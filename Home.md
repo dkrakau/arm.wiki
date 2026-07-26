@@ -1,5 +1,6 @@
-Welcome to the project wiki page. From here you can access diffrent topics.
+Welcome to the wiki page. From here you can access diffrent project topics.
 
-## topics
-- (Time Tracking workflow)[link]
-- (Possible APIs)[link]
+## Topics
+- (Database structure)[https://github.com/dkrakau/wv/wiki/Database-structure]
+- (Possible APIs)[https://github.com/dkrakau/wv/wiki/Possible-APIs]
+- (Time Tracking workflow)[https://github.com/dkrakau/wv/wiki/Time-Tracking-workflow]
