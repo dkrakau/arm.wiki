@@ -14,7 +14,7 @@ This page shows which APIs can be called to receive and process data from papers
 ## With registration
 
 | name                | description | link          | note |
-| :---                | :---:       |  :---:        | ---: |
+| :---                | :---        | :---          | :--- |
 | Springer Nature     | text        | git status    | note |
 | IEEE Xplore         | text        | git diff      | note |
 | Elsevier/Scopus     | text        | git diff      | note |
