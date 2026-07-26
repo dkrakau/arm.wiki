@@ -3,4 +3,4 @@ Welcome to the wiki page. From here you can access different project topics.
 ## Topics
 - [Database concept](https://github.com/dkrakau/wv/wiki/Database-concept)
 - [Possible APIs](https://github.com/dkrakau/wv/wiki/Possible-APIs)
-- [Time Tracking workflow](https://github.com/dkrakau/wv/wiki/Time-Tracking-workflow)
+- [Time tracking workflow](https://github.com/dkrakau/wv/wiki/Time-tracking-workflow)
