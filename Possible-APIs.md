@@ -16,6 +16,6 @@ This page shows which APIs can be called to receive and process data from papers
 | name                | description                                         | link                              | note |
 | :---                | :---                                                | :---                              | :--- |
 | Springer Nature     | Access to Springer journals                         | ---                               | Metadata free of charge, full text only for Open Access; good coverage of computer science books (Lecture Notes in CS) |
-| IEEE Xplore         | IEEE Technical & CS papers                          | ---                               | note |
-| Elsevier/Scopus     | Very extensive; institutional access often required | https://www.scopus.com/pages/home | note |
-| ACM Digital Library | CS-specific papers, conferences & journals          | https://dl.acm.org/               | note |
+| IEEE Xplore         | IEEE Technical & CS papers                          | ---                               | Highly structured metadata; major conferences such as ICDE and ICDM covered; 200 requests/day in the free tier. |
+| Elsevier/Scopus     | Very extensive; institutional access often required | https://www.scopus.com/pages/home | Largest citation database; powerful analysis features (h-index, co-authorship); generally only useful with a university license. |
+| ACM Digital Library | CS-specific papers, conferences & journals          | https://dl.acm.org/               | Metadata only free of charge; full text usually requires payment. |
