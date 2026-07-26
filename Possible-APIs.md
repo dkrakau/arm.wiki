@@ -1,4 +1,3 @@
-### Possible APIs
 This page shows which APIs can be called to receive and process data from papers.
 
 ## Without registration
