@@ -4,7 +4,7 @@ This page shows which APIs can be called to receive and process data from papers
 ## Without registration
 
 | name             | description | link                             | note |
-| :---             | :---:       | :---:                            | ---: |
+| :---             | :---        | :---                             | :--- |
 | Semantic Scholar | text        | https://www.semanticscholar.org/ | note |
 | OpenAlex         | text        | https://openalex.org/            | note |
 | arXiv            | text        | https://arxiv.org/search/cs      | note |
