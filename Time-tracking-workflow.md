@@ -4,7 +4,7 @@ When the issue is closed a github action is running to update the overall time t
 
 Each sunday at 9pm (8pm winter time) an action will be run to create a weekly report issue with weekly time spent and all daily reports listed.
 
-## Categories for work tasks
+## Daily task categories
 
 | Category     | Description  |
 | :---         | :---         |
