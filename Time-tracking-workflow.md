@@ -4,20 +4,13 @@ When the issue is closed a github action is running to update the overall time t
 
 Each sunday at 9pm (8pm winter time) an action will be run to create a weekly report issue with weekly time spent and all daily reports listed.
 
+## Categories for work tasks
 
-
-
-## organisation
-This category is used
-
-## meeting
-
-
-## development
-
-
-## research
-
-
-## writing
+| Category     | description  |
+| :---         | :---         |
+| organisation | Used to track time for everything that has to do with organisation tasks. Like setting up github repository, workflows, timetracking, editing wiki entries ... |
+| meeting      | Used to track time spent on meetings. |
+| development  | Used to track time of tasks that has to do with producing code or files. |
+| research     | Marks time spent on research tasks. Mostly reading articles, but also thinking processes like creating concepts. |
+| writing      | Marks time spent on writing. |
 
