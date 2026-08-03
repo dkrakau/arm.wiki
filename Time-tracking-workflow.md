@@ -8,7 +8,7 @@ Each sunday at 9pm (8pm winter time) an action will be run to create a weekly re
 
 | Category     | Description  |
 | :---         | :---         |
-| organisation | Used to track time for everything that has to do with organisation tasks. Like setting up github repository, workflows, timetracking, editing wiki entries, ... |
+| organisation | Used to track time for everything that has to do with organisation tasks. Like setting up github repository, workflows, timetracking, editing wiki entries, installing and configurating software, ... |
 | meeting      | Used to track time spent on meetings. |
 | development  | Used to track time of tasks that has to do with producing code or files. |
 | research     | Marks time spent on research tasks. Mostly reading articles, but also thinking processes like creating concepts. |
