@@ -6,7 +6,7 @@ Each sunday at 9pm (8pm winter time) an action will be run to create a weekly re
 
 ## Categories for work tasks
 
-| Category     | description  |
+| Category     | Description  |
 | :---         | :---         |
 | organisation | Used to track time for everything that has to do with organisation tasks. Like setting up github repository, workflows, timetracking, editing wiki entries ... |
 | meeting      | Used to track time spent on meetings. |
