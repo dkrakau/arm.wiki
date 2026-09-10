@@ -1,3 +1,3 @@
-## Processing pipeline
+## Concept
 
 This pipeline...
