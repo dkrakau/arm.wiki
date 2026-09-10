@@ -6,32 +6,32 @@ This is the processing pipeline concept.
 The hole dataset contains 3999 papers from OpenAlex. After using the SQL filter, 572 papers are left.
 
 ### open access
-414 total open access papers
-163 downloaded automatically. -> 157 total
-    5 differs in language
-    1 grobid parsing error
-251 tried to download manually. -> 232 total
-    19 could not be downloaded manually.
-
-Total entries: 25
-message
-author request requiered    9
-cn                          5
-ru                          4
-software documentation      4
-ja                          1
-kr                          1
-grobid parse error          1
+414 total open access papers<br>
+163 downloaded automatically. -> 157 total<br>
+    5 differs in language<br>
+    1 grobid parsing error<br>
+251 tried to download manually. -> 232 total<br>
+    19 could not be downloaded manually.<br>
+<br>
+Total entries: 25<br>
+message<br>
+author request requiered    9<br>
+cn                          5<br>
+ru                          4<br>
+software documentation      4<br>
+ja                          1<br>
+kr                          1<br>
+grobid parse error          1<br>
 
 ### not open access
-158 total not open access papers
-    90 downloaded manually.
-    68 could not be downloaded manually.
-
-Total entries: 68
-message
-418             27
-login           23
-404             13
-kr               4
-presentation     1
+158 total not open access papers<br>
+    90 downloaded manually.<br>
+    68 could not be downloaded manually.<br>
+<br>
+Total entries: 68<br>
+message<br>
+418             27<br>
+login           23<br>
+404             13<br>
+kr               4<br>
+presentation     1<br>
