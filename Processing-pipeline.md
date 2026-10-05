@@ -3,26 +3,9 @@ This is the processing pipeline concept.
 ![database concept](https://github.com/dkrakau/arm/blob/main/database/doc/concept.png)
 
 ## Dataset
-Zu erst wurde eine Suche auf der Webseite von OpenAlex am durchgeführt. Dabei wurden 3999 Artikel gefunden und deren IDs extrahiert. Anschließend wurde der OpenAlex-Snapshots für 'works' heruntergeladen welcher alle Datensätze bis 01.04.2026 enthielt. In diesem Snapshot wurde dann nach den extrahierten work IDs gesucht und die gefundenen Datensätze in eine PostgresDB gespeichert. Alle Artiekl, die nach dem 01.04. hinzugefügt wuredn, wurden seperate durch Verwendung der OpenAlex-API erfasst und ebenfalls in die Datenbank aufgenommen. Auf diesem Datensatz erfolge dann eine zweite Suche. Dabei wurden nur Artikel in englischer oder deutscher Sprache gesucht und die Suchbegriffe verfeinert. Dadurch wurden für diese Arbeit 572 relevante Artikel identifiziert, die nochmals in die Kategorien 'open access' und 'not open access' aufgeteilt wurden.
+First, a search was conducted on the OpenAlex website, yielding 3,999 articles whose IDs were then extracted. Subsequently, the OpenAlex snapshot for "works"—containing all records up to April 1, 2026—was downloaded. The extracted work IDs were used to locate the corresponding records within this snapshot, and the retrieved data was stored in a PostgreSQL database. Any articles added after April 1 were captured separately using the OpenAlex API and also added to the database. A second search was then performed on this dataset; this time, the search was restricted to English and German articles, and the search terms were refined. This process identified 572 relevant articles for the study, which were further categorized into "open access" and "not open access."
 
-Als nächstes wurde versucht die PDF-Dateien von den 414 'oen access' Artikeln herunterzuladen. Durch die Verwendung eines Python-Scripts konnten 163 automatisch heruntergeladen werden. 251 mussten manuell bearbeitet werden. Bei der manuellen Überprüfung wurde festgestellt, dass insgesamt 25 Artikel auf Grund von fehlenden Anforderungen aussortiert werden mussten. Das führte für die Kategorie der 'open access' Artikel zu 389 verwertbaren Artikeln.
-### open access
-414 total open access papers<br>
-163 downloaded automatically. -> 157 total<br>
-    5 differs in language<br>
-    1 grobid parsing error<br>
-251 tried to download manually. -> 232 total<br>
-    19 could not be downloaded manually.<br>
-<br>
-Total entries: 25<br>
-message<br>
-author request requiered    9<br>
-cn                          5<br>
-ru                          4<br>
-software documentation      4<br>
-ja                          1<br>
-kr                          1<br>
-grobid parse error          1<br>
+Next, an attempt was made to download the PDF files for the 414 "open access" articles. A Python script enabled the automatic download of 163 files, while 251 required manual processing. Manual review revealed that 25 articles had to be excluded due to a failure to meet the necessary criteria. This resulted in a final total of 389 usable articles in the "open access" category.
 
 ## Open access
 
