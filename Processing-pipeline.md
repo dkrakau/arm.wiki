@@ -52,7 +52,7 @@ Of 158 non-open-access papers, **90 (57%)** were retrieved.
 | **Total**                       | **68** |
 
 # Text extraction
-Nach dem Herunterladen der 479 PDF-Dateien für open access und nicht open access Artikel, soll eine inhaltliche Kategorisierung der Artikel durchgeführt werden. Dazu wurden die Artikel in ein local gehostetes Modell mit dem Namen GROBID geladen. Das Modell ermöglicht die Struktur der Textinhalte der PDF-Datein (z.B. Einleitung, Haupteil, Referenzen, usw.) zu erkenn und als XML-Datei zu speichern. Durch das parsen der XML-Dateien können dann nur die für die Kategoriesierung benötigten Textbereiche ausgewählt werden und als TXT-Dateien gespeichert werden.
+After downloading the 479 PDF files, including both open-access and non-open-access, the articles were categorized based on their content. To do this, all articles were loaded into a locally hosted model named GROBID. This model enables the identification of the text structure within the PDF files (e.g., introduction, main body, references, etc.) and allows this information to be saved as an XML file. By parsing the XML files, it is then possible to select only the text sections required for categorization and save them as TXT files.
 
 # LLM categorization
-Die ausgewählten Text-Datein der Artikel wurden dann in ein local gehosteted llm geladen, um die inhalteliche Kategorisierung der Artikel vorzunehmen. Dazu wurde ein Prompt erstellt, der die Informationen aus den bestimmten Texten extraheiren und in eine CSV-Datei speichert. Die Ergebnisse sind nachfolgend aufgelistet:
+The selected text files of the articles were then loaded into a locally hosted LLM to categorize their content. Therefor a prompt was created to extract information from the specific texts and save it to a CSV file. The results of the LLM categorization are listed below:
