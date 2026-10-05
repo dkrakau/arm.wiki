@@ -51,4 +51,4 @@ Of 158 non-open-access papers, **90 (57%)** were retrieved.
 | Presentation, not a paper       |     1 |
 | **Total**                       | **68** |
 
-In total, including both categories `open access` and `not open access` - leading to 479 articles that will be analyzed for this work.
+In total, including both categories `open access` and `not open access`, leading to 479 articles that will be analyzed for this work.
