@@ -3,11 +3,11 @@ This is the processing pipeline concept.
 ![database concept](https://github.com/dkrakau/arm/blob/main/database/doc/concept.png)
 
 ## Dataset
-First, a search was conducted on the OpenAlex website, yielding 3,999 articles whose IDs were then extracted. Subsequently, the OpenAlex snapshot for 'works' - containing all records up to April 1, 2026 - was downloaded. The extracted work IDs were used to locate the corresponding records within this snapshot, and the retrieved data was stored in a PostgreSQL database. Any articles added after April 1 were captured separately using the OpenAlex API and also added to the database. A second search was then performed on this dataset. The search was restricted to English and German articles, and the search terms were refined. This process identified 572 relevant articles for the study, which were further categorized into `open access` and "not open access."
+First, a search was conducted on the OpenAlex website, yielding 3,999 articles whose IDs were then extracted. Subsequently, the OpenAlex snapshot for `works` - containing all records up to April 1, 2026 - was downloaded. The extracted work IDs were used to locate the corresponding records within this snapshot, and the retrieved data was stored in a PostgreSQL database. Any articles added after April 1 were captured separately using the OpenAlex API and also added to the database. A second search was then performed on this dataset. The search was restricted to English and German articles, and the search terms were refined. This process identified 572 relevant articles for the study, which were further categorized into `open access` and `not open access`.
 
 ## Open access
 
-Next, an attempt was made to download the PDF files for the 414 'open access' articles. A Python script enabled the automatic download of 163 files, while 251 required manual processing. Manual review revealed that 25 articles had to be excluded due to a failure to meet the necessary criteria. This resulted in a final total of 389 usable articles in the 'open access' category.
+Next, an attempt was made to download the PDF files for the 414 `open access` articles. A Python script enabled the automatic download of 163 files, while 251 required manual processing. Manual review revealed that 25 articles had to be excluded due to a failure to meet the necessary criteria. This resulted in a final total of 389 usable articles in the `open access` category.
 
 Of 414 open access papers, **389 (94%)** were retrieved and parsed successfully.
 
@@ -30,19 +30,25 @@ Of 414 open access papers, **389 (94%)** were retrieved and parsed successfully.
 | GROBID parsing error               |     1 |
 | **Total**                          | **25** |
 
-All articles in the 'not open access' category had to be downloaded manually. As with the articles in the 'open access' category, some could not be downloaded due to various issues. This resulted in 90 articles suitable for analysis.
+## Not open access
 
-### not open access
-158 total not open access papers<br>
-    90 downloaded manually.<br>
-    68 could not be downloaded manually.<br>
-<br>
-Total entries: 68<br>
-message<br>
-418             27<br>
-login           23<br>
-404             13<br>
-kr               4<br>
-presentation     1<br>
+All articles in the `not open access` category had to be downloaded manually. As with the articles in the `open access` category, some could not be downloaded due to various issues. This resulted in 90 articles suitable for analysis.
 
-Insgesamt mit beiden Kategorien, 'open access' und 'not open access', können so 479 Artikel ausgewertet werden.
+Of 158 non-open-access papers, **90 (57%)** were retrieved.
+
+| Download method | Attempted | Included | Excluded |
+|-----------------|----------:|---------:|---------:|
+| Manual          |       158 |       90 |       68 |
+
+### Excluded papers
+
+| Reason                          | Count |
+|---------------------------------|------:|
+| HTTP 418 (request blocked)      |    27 |
+| Login required                  |    23 |
+| HTTP 404 (not found)            |    13 |
+| Non-English: Korean (kr)        |     4 |
+| Presentation, not a paper       |     1 |
+| **Total**                       | **68** |
+
+In total, including both categories—"open access" and "not open access"—479 articles can thus be analyzed.
