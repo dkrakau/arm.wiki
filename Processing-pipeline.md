@@ -2,7 +2,7 @@
 The image below displays the processing pipeline concept that is used for selecting articles:
 ![database concept](https://github.com/dkrakau/arm/blob/main/database/doc/concept.png)
 
-## Dataset
+# Dataset
 First, a search was conducted on the OpenAlex website, yielding 3,999 articles whose IDs were then extracted. Subsequently, the OpenAlex snapshot for `works` - containing all records up to April 1, 2026 - was downloaded. The extracted work IDs were used to locate the corresponding records within this snapshot, and the retrieved data was stored in a PostgreSQL database. Any articles added after April 1 were captured separately using the OpenAlex API and also added to the database. This includes all articles until July 30. A second search was then performed on this dataset. The search was restricted to English and German articles, and the search terms were refined. This process identified 572 relevant articles for the study, which were further categorized into `open access` and `not open access`.
 
 ## Open access
@@ -51,4 +51,8 @@ Of 158 non-open-access papers, **90 (57%)** were retrieved.
 | Presentation, not a paper       |     1 |
 | **Total**                       | **68** |
 
-In total, including both categories `open access` and `not open access`, leading to 479 articles that will be analyzed for this work.
+# Text extraction
+Nach dem Herunterladen der 479 PDF-Dateien für open access und nicht open access Artikel, soll eine inhaltliche Kategorisierung der Artikel durchgeführt werden. Dazu wurden die Artikel in ein local gehostetes Modell mit dem Namen GROBID geladen. Das Modell ermöglicht die Struktur der Textinhalte der PDF-Datein (z.B. Einleitung, Haupteil, Referenzen, usw.) zu erkenn und als XML-Datei zu speichern. Durch das parsen der XML-Dateien können dann nur die für die Kategoriesierung benötigten Textbereiche ausgewählt werden und als TXT-Dateien gespeichert werden.
+
+# LLM categorization
+Die ausgewählten Text-Datein der Artikel wurden dann in ein local gehosteted llm geladen, um die inhalteliche Kategorisierung der Artikel vorzunehmen. Dazu wurde ein Prompt erstellt, der die Informationen aus den bestimmten Texten extraheiren und in eine CSV-Datei speichert. Die Ergebnisse sind nachfolgend aufgelistet:
