@@ -1,5 +1,5 @@
 # Concept
-This is the processing pipeline concept.
+The image below displays the processing pipeline concept that is used for selecting articles:
 ![database concept](https://github.com/dkrakau/arm/blob/main/database/doc/concept.png)
 
 ## Dataset
