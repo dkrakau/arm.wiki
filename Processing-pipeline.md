@@ -56,3 +56,79 @@ After downloading the 479 PDF files, including both open-access and non-open-acc
 
 # LLM categorization
 The selected text files of the articles were then loaded into a locally hosted LLM (Ollama with qwen3.8:27b) to categorize their content. Therefor a prompt was created to extract information from the specific texts and save it to a CSV file. The results of the LLM categorization are listed below:
+
+## Corpus composition
+
+The final corpus contains **479 papers** (389 open access, 90 not open access).
+
+### Papers by research field
+
+| Research field   | Open access | Not open access | Total | Share |
+|------------------|------------:|----------------:|------:|------:|
+| Computer Science |         282 |              57 |   339 | 70.8% |
+| Geography        |          34 |              17 |    51 | 10.6% |
+| Medicine         |          35 |               7 |    42 |  8.8% |
+| Engineering      |          12 |               3 |    15 |  3.1% |
+| Geology          |           7 |               0 |     7 |  1.5% |
+| Biology          |           7 |               0 |     7 |  1.5% |
+| Other            |           5 |               1 |     6 |  1.3% |
+| Social Sciences  |           5 |               0 |     5 |  1.0% |
+| Physics          |           1 |               2 |     3 |  0.6% |
+| Chemistry        |           0 |               2 |     2 |  0.4% |
+| Economics        |           1 |               0 |     1 |  0.2% |
+| Mathematics      |           0 |               1 |     1 |  0.2% |
+| **Total**        |     **389** |          **90** | **479** | **100%** |
+
+### Paper types by research field
+
+| Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
+|------------------|----:|----:|----:|----:|----:|----:|----:|
+| Computer Science |  15 |  57 |   9 |  17 |  36 | 205 | 339 |
+| Geography        |   1 |  36 |   4 |   2 |   0 |   8 |  51 |
+| Medicine         |   1 |  16 |   0 |   2 |   0 |  23 |  42 |
+| Engineering      |   0 |   6 |   0 |   0 |   0 |   9 |  15 |
+| Geology          |   0 |   6 |   0 |   0 |   0 |   1 |   7 |
+| Biology          |   0 |   1 |   0 |   0 |   0 |   6 |   7 |
+| Other            |   0 |   3 |   1 |   1 |   0 |   1 |   6 |
+| Social Sciences  |   0 |   4 |   0 |   0 |   0 |   1 |   5 |
+| Physics          |   0 |   0 |   1 |   0 |   0 |   2 |   3 |
+| Chemistry        |   0 |   0 |   0 |   0 |   0 |   2 |   2 |
+| Economics        |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| Mathematics      |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| **Total**        | **17** | **129** | **15** | **22** | **36** | **260** | **479** |
+
+<details>
+<summary>Open access only (389 papers)</summary>
+
+| Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
+|------------------|----:|----:|----:|----:|----:|----:|----:|
+| Computer Science |  11 |  50 |   8 |  15 |  33 | 165 | 282 |
+| Medicine         |   1 |  13 |   0 |   1 |   0 |  20 |  35 |
+| Geography        |   0 |  28 |   1 |   0 |   0 |   5 |  34 |
+| Engineering      |   0 |   5 |   0 |   0 |   0 |   7 |  12 |
+| Geology          |   0 |   6 |   0 |   0 |   0 |   1 |   7 |
+| Biology          |   0 |   1 |   0 |   0 |   0 |   6 |   7 |
+| Other            |   0 |   3 |   0 |   1 |   0 |   1 |   5 |
+| Social Sciences  |   0 |   4 |   0 |   0 |   0 |   1 |   5 |
+| Physics          |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| Economics        |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| **Total**        | **12** | **110** | **9** | **17** | **33** | **208** | **389** |
+
+</details>
+
+<details>
+<summary>Not open access only (90 papers)</summary>
+
+| Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
+|------------------|----:|----:|----:|----:|----:|----:|----:|
+| Computer Science |   4 |   7 |   1 |   2 |   3 |  40 |  57 |
+| Geography        |   1 |   8 |   3 |   2 |   0 |   3 |  17 |
+| Medicine         |   0 |   3 |   0 |   1 |   0 |   3 |   7 |
+| Engineering      |   0 |   1 |   0 |   0 |   0 |   2 |   3 |
+| Chemistry        |   0 |   0 |   0 |   0 |   0 |   2 |   2 |
+| Physics          |   0 |   0 |   1 |   0 |   0 |   1 |   2 |
+| Other            |   0 |   0 |   1 |   0 |   0 |   0 |   1 |
+| Mathematics      |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| **Total**        | **5** | **19** | **6** | **5** | **3** | **52** | **90** |
+
+</details>
