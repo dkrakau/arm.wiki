@@ -24,6 +24,29 @@ ja                          1<br>
 kr                          1<br>
 grobid parse error          1<br>
 
+## Open access
+
+Of 414 open access papers, **389 (94%)** were retrieved and parsed successfully.
+
+| Download method | Attempted | Included | Excluded |
+|-----------------|----------:|---------:|---------:|
+| Automatic       |       163 |      157 |        6 |
+| Manual          |       251 |      232 |       19 |
+| **Total**       |   **414** |  **389** |   **25** |
+
+### Excluded papers
+
+| Reason                             | Count |
+|------------------------------------|------:|
+| Author request required            |     9 |
+| Non-English: Chinese (cn)          |     5 |
+| Non-English: Russian (ru)          |     4 |
+| Software documentation, not a paper |     4 |
+| Non-English: Japanese (ja)         |     1 |
+| Non-English: Korean (kr)           |     1 |
+| GROBID parsing error               |     1 |
+| **Total**                          | **25** |
+
 Die Artikel in der Kategorie 'not open access' mussten alle manuell heruntergeladen werden. Dabei Wie die Artikel in der 'open access' Kategorie einige auf Grund von verschiedenen Problemen nicht heruntergeladen werden. Das führte zu 90 auswertbaren Artikeln.
 
 ### not open access
