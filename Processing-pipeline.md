@@ -3,7 +3,7 @@ This is the processing pipeline concept.
 ![database concept](https://github.com/dkrakau/arm/blob/main/database/doc/concept.png)
 
 ## Dataset
-The hole dataset contains 3999 papers from OpenAlex. After using the SQL filter, 572 papers are left.
+Zu erst wurde eine Suche auf der Webseite von OpenAlex am durchgeführt. Dabei wurden 3999 Artikel gefunden und deren IDs extrahiert. Anschließend wurde der OpenAlex-Snapshots für 'works' heruntergeladen welcher alle Datensätze bis 01.04.2026 enthielt. In diesem Snapshot wurde dann nach den extrahierten work IDs gesucht und die gefundenen Datensätze in eine PostgresDB gespeichert. Alle Artiekl, die nach dem 01.04. hinzugefügt wuredn, wurden seperate durch Verwendung der OpenAlex-API erfasst und ebenfalls in die Datenbank aufgenommen. Auf diesem Datensatz erfolge dann eine zweite Suche. Dabei wurden nur Artikel in englischer oder deutscher Sprache gesucht und die Suchbegriffe verfeinert. Dadurch wurden für diese Arbeit 572 relevante Artikel identifiziert, die nochmals in die Kategorien 'open access' und 'not open access' aufgeteilt wurden. 
 
 ### open access
 414 total open access papers<br>
