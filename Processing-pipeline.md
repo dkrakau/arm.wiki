@@ -60,59 +60,95 @@ The selected text files of the articles were then loaded into a locally hosted L
 ## Corpus composition
 
 The final corpus contains **479 papers** (389 open access, 90 not open access).
+Each paper was classified by research field, paper type and relevance (low, middle, high).
 
 ### Papers by research field
 
 | Research field   | Open access | Not open access | Total | Share |
 |------------------|------------:|----------------:|------:|------:|
-| Computer Science |         282 |              57 |   339 | 70.8% |
-| Geography        |          34 |              17 |    51 | 10.6% |
-| Medicine         |          35 |               7 |    42 |  8.8% |
-| Engineering      |          12 |               3 |    15 |  3.1% |
-| Geology          |           7 |               0 |     7 |  1.5% |
-| Biology          |           7 |               0 |     7 |  1.5% |
-| Other            |           5 |               1 |     6 |  1.3% |
+| Computer Science |         268 |              57 |   325 | 67.8% |
+| Geography        |          41 |              17 |    58 | 12.1% |
+| Medicine         |          39 |               6 |    45 |  9.4% |
+| Engineering      |          15 |               3 |    18 |  3.8% |
+| Biology          |           8 |               1 |     9 |  1.9% |
+| Other            |           6 |               1 |     7 |  1.5% |
+| Economics        |           4 |               1 |     5 |  1.0% |
 | Social Sciences  |           5 |               0 |     5 |  1.0% |
-| Physics          |           1 |               2 |     3 |  0.6% |
+| Geology          |           3 |               0 |     3 |  0.6% |
 | Chemistry        |           0 |               2 |     2 |  0.4% |
-| Economics        |           1 |               0 |     1 |  0.2% |
-| Mathematics      |           0 |               1 |     1 |  0.2% |
+| Physics          |           0 |               2 |     2 |  0.4% |
 | **Total**        |     **389** |          **90** | **479** | **100%** |
+
+### Relevance
+
+| Relevance | Papers | Share |
+|-----------|-------:|------:|
+| High      |     67 | 14.0% |
+| Middle    |     22 |  4.6% |
+| Low       |    390 | 81.4% |
+| **Total** | **479** | **100%** |
+
+#### Relevance by paper type
+
+| Paper type               | High | Middle | Low | Total |
+|--------------------------|-----:|-------:|----:|------:|
+| System / Tool            |   48 |     11 | 157 |   216 |
+| Case Study / Application |    0 |      4 | 165 |   169 |
+| Survey / Review          |    8 |      4 |  18 |    30 |
+| Position / Vision        |    4 |      1 |  22 |    27 |
+| Other                    |    0 |      0 |  22 |    22 |
+| Benchmark / Evaluation   |    7 |      2 |   6 |    15 |
+| **Total**                | **67** | **22** | **390** | **479** |
+
+#### Relevance by research field
+
+| Research field   | High | Middle | Low | Total |
+|------------------|-----:|-------:|----:|------:|
+| Computer Science |   67 |     19 | 239 |   325 |
+| Geography        |    0 |      0 |  58 |    58 |
+| Medicine         |    0 |      0 |  45 |    45 |
+| Engineering      |    0 |      0 |  18 |    18 |
+| Biology          |    0 |      2 |   7 |     9 |
+| Other            |    0 |      0 |   7 |     7 |
+| Economics        |    0 |      0 |   5 |     5 |
+| Social Sciences  |    0 |      1 |   4 |     5 |
+| Geology          |    0 |      0 |   3 |     3 |
+| Chemistry        |    0 |      0 |   2 |     2 |
+| Physics          |    0 |      0 |   2 |     2 |
+| **Total**        | **67** | **22** | **390** | **479** |
 
 ### Paper types by research field
 
 | Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
 |------------------|----:|----:|----:|----:|----:|----:|----:|
-| Computer Science |  15 |  57 |   9 |  17 |  36 | 205 | 339 |
-| Geography        |   1 |  36 |   4 |   2 |   0 |   8 |  51 |
-| Medicine         |   1 |  16 |   0 |   2 |   0 |  23 |  42 |
-| Engineering      |   0 |   6 |   0 |   0 |   0 |   9 |  15 |
-| Geology          |   0 |   6 |   0 |   0 |   0 |   1 |   7 |
-| Biology          |   0 |   1 |   0 |   0 |   0 |   6 |   7 |
-| Other            |   0 |   3 |   1 |   1 |   0 |   1 |   6 |
-| Social Sciences  |   0 |   4 |   0 |   0 |   0 |   1 |   5 |
-| Physics          |   0 |   0 |   1 |   0 |   0 |   2 |   3 |
-| Chemistry        |   0 |   0 |   0 |   0 |   0 |   2 |   2 |
-| Economics        |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
-| Mathematics      |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
-| **Total**        | **17** | **129** | **15** | **22** | **36** | **260** | **479** |
+| Computer Science |  13 |  78 |  11 |  19 |  29 | 175 | 325 |
+| Geography        |   1 |  39 |   6 |   2 |   0 |  10 |  58 |
+| Medicine         |   1 |  28 |   1 |   1 |   0 |  14 |  45 |
+| Engineering      |   0 |   9 |   1 |   0 |   0 |   8 |  18 |
+| Biology          |   0 |   0 |   1 |   0 |   1 |   7 |   9 |
+| Other            |   0 |   3 |   1 |   3 |   0 |   0 |   7 |
+| Economics        |   0 |   2 |   0 |   2 |   0 |   1 |   5 |
+| Social Sciences  |   0 |   5 |   0 |   0 |   0 |   0 |   5 |
+| Geology          |   0 |   3 |   0 |   0 |   0 |   0 |   3 |
+| Chemistry        |   0 |   2 |   0 |   0 |   0 |   0 |   2 |
+| Physics          |   0 |   0 |   1 |   0 |   0 |   1 |   2 |
+| **Total**        | **15** | **169** | **22** | **27** | **30** | **216** | **479** |
 
 <details>
 <summary>Open access only (389 papers)</summary>
 
 | Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
 |------------------|----:|----:|----:|----:|----:|----:|----:|
-| Computer Science |  11 |  50 |   8 |  15 |  33 | 165 | 282 |
-| Medicine         |   1 |  13 |   0 |   1 |   0 |  20 |  35 |
-| Geography        |   0 |  28 |   1 |   0 |   0 |   5 |  34 |
-| Engineering      |   0 |   5 |   0 |   0 |   0 |   7 |  12 |
-| Geology          |   0 |   6 |   0 |   0 |   0 |   1 |   7 |
-| Biology          |   0 |   1 |   0 |   0 |   0 |   6 |   7 |
-| Other            |   0 |   3 |   0 |   1 |   0 |   1 |   5 |
-| Social Sciences  |   0 |   4 |   0 |   0 |   0 |   1 |   5 |
-| Physics          |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
-| Economics        |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
-| **Total**        | **12** | **110** | **9** | **17** | **33** | **208** | **389** |
+| Computer Science |   9 |  70 |   9 |  18 |  26 | 136 | 268 |
+| Geography        |   0 |  32 |   1 |   0 |   0 |   8 |  41 |
+| Medicine         |   1 |  24 |   0 |   1 |   0 |  13 |  39 |
+| Engineering      |   0 |   7 |   1 |   0 |   0 |   7 |  15 |
+| Biology          |   0 |   0 |   1 |   0 |   1 |   6 |   8 |
+| Other            |   0 |   3 |   0 |   3 |   0 |   0 |   6 |
+| Social Sciences  |   0 |   5 |   0 |   0 |   0 |   0 |   5 |
+| Economics        |   0 |   2 |   0 |   1 |   0 |   1 |   4 |
+| Geology          |   0 |   3 |   0 |   0 |   0 |   0 |   3 |
+| **Total**        | **10** | **146** | **12** | **23** | **27** | **171** | **389** |
 
 </details>
 
@@ -121,14 +157,15 @@ The final corpus contains **479 papers** (389 open access, 90 not open access).
 
 | Research field   | Benchmark / Evaluation | Case Study / Application | Other | Position / Vision | Survey / Review | System / Tool | Total |
 |------------------|----:|----:|----:|----:|----:|----:|----:|
-| Computer Science |   4 |   7 |   1 |   2 |   3 |  40 |  57 |
-| Geography        |   1 |   8 |   3 |   2 |   0 |   3 |  17 |
-| Medicine         |   0 |   3 |   0 |   1 |   0 |   3 |   7 |
-| Engineering      |   0 |   1 |   0 |   0 |   0 |   2 |   3 |
-| Chemistry        |   0 |   0 |   0 |   0 |   0 |   2 |   2 |
+| Computer Science |   4 |   8 |   2 |   1 |   3 |  39 |  57 |
+| Geography        |   1 |   7 |   5 |   2 |   0 |   2 |  17 |
+| Medicine         |   0 |   4 |   1 |   0 |   0 |   1 |   6 |
+| Engineering      |   0 |   2 |   0 |   0 |   0 |   1 |   3 |
+| Chemistry        |   0 |   2 |   0 |   0 |   0 |   0 |   2 |
 | Physics          |   0 |   0 |   1 |   0 |   0 |   1 |   2 |
+| Biology          |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
+| Economics        |   0 |   0 |   0 |   1 |   0 |   0 |   1 |
 | Other            |   0 |   0 |   1 |   0 |   0 |   0 |   1 |
-| Mathematics      |   0 |   0 |   0 |   0 |   0 |   1 |   1 |
-| **Total**        | **5** | **19** | **6** | **5** | **3** | **52** | **90** |
+| **Total**        | **5** | **23** | **10** | **4** | **3** | **45** | **90** |
 
 </details>
