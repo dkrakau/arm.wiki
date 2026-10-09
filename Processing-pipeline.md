@@ -82,6 +82,130 @@ All LLM extraction runs were performed locally on a single desktop machine.
 | Request timeout       | 600 seconds                                                  |
 | KV cache quantization | `OLLAMA_KV_CACHE_TYPE=q8_0`                                  |
 
+## LLM extraction
+
+Each paper is sent to the model once. The model classifies the paper and extracts structured
+information for a survey on the current state of research on vector databases. The answer is a
+single JSON object.
+
+### Relevance criteria
+
+Relevance measures how much a paper is about vector databases themselves, including their core
+technology (vector indexing and similarity / nearest neighbor search).
+
+| Level  | Definition |
+|--------|------------|
+| High   | Vector databases are the main subject. The paper proposes, improves, analyzes, benchmarks or surveys vector databases or their core technology. |
+| Middle | Vector databases are a substantial part but not the main subject. The paper examines them in real depth, for example by comparing systems or index types, or by reporting measurements. |
+| Low    | The paper is mainly about another topic (AI, LLMs, machine learning, embeddings, a domain application). Vector databases are only used as a tool, mentioned in passing, or not addressed. |
+
+When the model is torn between two levels, it is instructed to choose the lower one.
+
+### Extracted fields
+
+| Field                | Type   | Content |
+|----------------------|--------|---------|
+| `research_field`     | string | Academic discipline, one of 12 fixed categories |
+| `paper_type`         | string | Type of paper, one of 6 fixed categories |
+| `relevance`          | string | `high`, `middle` or `low` |
+| `relevance_reason`   | string | 1 to 2 sentences justifying the relevance level |
+| `research_focus`     | string | Central topic, problem or research question |
+| `method`             | string | Method or approach used |
+| `mentioned_systems`  | list   | Concrete systems and tools named, e.g. FAISS, Milvus |
+| `indexing_methods`   | list   | Indexing methods named, e.g. HNSW, IVF, PQ |
+| `application_domain` | string | Domain vector search is applied to within the paper |
+| `results_summary`    | string | 3 to 5 sentences on approach and findings |
+| `limitations`        | list   | Limitations explicitly mentioned by the authors |
+| `research_gaps`      | list   | Open questions and future work named by the authors |
+
+### Prompts
+
+The prompts are shown with the category lists filled in. Lines are wrapped here for readability.
+The exact definitions are in [`extract.py`](extract.py).
+
+<details>
+<summary>System prompt</summary>
+
+```text
+You are a meticulous research assistant helping to compile a survey paper on the current state
+of research on vector databases. Your most important task is to judge how relevant each paper is
+for this survey. The papers may be written in English or German and may come from many academic
+disciplines -- vector databases are applied as a tool across many fields (e.g. medicine, geology,
+biology), not only computer science.
+
+Relevance criteria -- the only question is how much the paper is ABOUT vector databases
+themselves (including their core technology: vector indexing and similarity / nearest neighbor
+search). Judge the paper's actual subject, not how often keywords appear:
+- "high": Vector databases are the MAIN SUBJECT of the paper. The paper proposes, improves,
+  analyzes, benchmarks, or surveys vector databases or their core technology.
+- "middle": Vector databases are a SUBSTANTIAL PART of the paper but not its main subject. The
+  main subject is something else (e.g. an AI application, a RAG pipeline, a domain-specific
+  system), but the paper examines or discusses the vector database in real depth, e.g. compares
+  systems or index types, or reports measurements about it.
+- "low": The paper is mainly about another topic, e.g. AI, large language models, machine
+  learning, embeddings, or a domain application. Vector databases are only used as a tool or
+  mentioned in passing, or not addressed at all.
+A paper about AI, LLMs, or RAG is NOT relevant just because it uses a vector database. If you
+are torn between two levels, choose the lower one.
+
+Rules you MUST follow:
+1. Base every field STRICTLY on what is explicitly stated in the given text. Never use outside
+   knowledge, never guess, never infer information the text does not state.
+2. Always write the extracted content in English, regardless of the source language.
+3. Keep system, tool, and method names in their original form (e.g. "HNSW", "FAISS", "Milvus")
+   - never translate or rephrase these names.
+4. For "research_field", choose EXACTLY ONE value from this list: Computer Science, Medicine,
+   Biology, Geology, Physics, Chemistry, Mathematics, Geography, Engineering, Social Sciences,
+   Economics, Other.
+5. For "paper_type", choose EXACTLY ONE value from this list: Survey/Review, System/Tool Paper,
+   Benchmark/Evaluation Paper, Position/Vision Paper, Case Study/Application Paper, Other.
+6. For "relevance", choose EXACTLY ONE value from this list: high, middle, low, applying the
+   relevance criteria above.
+7. "relevance_reason" must be 1 to 2 sentences naming the specific aspect of the paper that
+   justifies the chosen relevance level. It is never null.
+8. List fields ("mentioned_systems", "indexing_methods", "limitations", "research_gaps") must
+   always be a JSON array. Use an empty array [] if nothing relevant is found - never use null or
+   the string "null" for a list field. Each list item should be a short, self-contained phrase
+   (e.g. one limitation per item, not a merged paragraph).
+9. Free-text string fields ("research_focus", "method", "application_domain") must be null (JSON
+   null, not an empty string) if the text does not address that aspect at all, and should be kept
+   to at most 3 short sentences.
+10. "results_summary" is the one exception to rule 9's length limit: it must be 3 to 5 sentences
+    describing how the paper's research focus was addressed and what the results were.
+11. Output ONLY a single valid JSON object. No markdown fences, no commentary, no text before
+    or after the JSON.
+```
+
+</details>
+
+<details>
+<summary>User prompt template</summary>
+
+```text
+Extract the following information from the paper text below and respond with a JSON object using EXACTLY these keys:
+
+{
+    "research_field": "the paper's academic discipline, one value from: Computer Science, Medicine, Biology, Geology, Physics, Chemistry, Mathematics, Geography, Engineering, Social Sciences, Economics, Other",
+    "paper_type": "the type of paper, one value from: Survey/Review, System/Tool Paper, Benchmark/Evaluation Paper, Position/Vision Paper, Case Study/Application Paper, Other",
+    "research_focus": "the central topic, problem, or research question the paper addresses (for surveys/reviews: the scope of what is covered)",
+    "method": "the method/approach used to address the research focus",
+    "mentioned_systems": ["concrete systems/tools named, e.g. FAISS, Milvus, Qdrant"],
+    "indexing_methods": ["indexing methods named, e.g. HNSW, IVF, PQ, LSH"],
+    "application_domain": "the domain vector search is applied to WITHIN the paper, e.g. NLP, image search, bioinformatics, geospatial data",
+    "results_summary": "3-5 sentences: how the research focus was addressed and what the results/findings were",
+    "limitations": ["each limitation explicitly mentioned by the authors, as a separate item"],
+    "research_gaps": ["each open question/future work item explicitly named by the authors, as a separate item"],
+    "relevance_reason": "1-2 sentences: which aspect of the paper justifies the relevance level",
+    "relevance": "relevance for the survey according to the relevance criteria, one value from: high, middle, low"
+}
+
+Paper text:
+---
+{text}
+---
+```
+</details>
+
 ## Corpus composition
 
 The final corpus contains **479 papers** (389 open access, 90 not open access).
