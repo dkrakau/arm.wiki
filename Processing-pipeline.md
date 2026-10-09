@@ -54,7 +54,7 @@ Of 158 non-open-access papers, **90 (57%)** were retrieved.
 # Text extraction
 After downloading the 479 PDF files, including both open-access and non-open-access, the articles were categorized based on their content. To do this, all articles were loaded into a locally hosted model named GROBID. This model enables the identification of the text structure within the PDF files (e.g., introduction, main body, references, etc.) and allows this information to be saved as an XML file. By parsing the XML files, it is then possible to select only the text sections required for categorization and save them as TXT files.
 
-# LLM categorization
+# LLM
 The selected text files of the articles were then loaded into a locally hosted LLM (Ollama with qwen3.8:27b) to categorize their content mostly based on `research field`, `paper type` and `relevance` for the survey. Therefor a prompt was created to extract information from the specific texts and save it 
 to a CSV file. The used hardware and software setup and all results of the LLM categorization are listed below:
 
@@ -82,7 +82,7 @@ All LLM extraction runs were performed locally on a single desktop machine.
 | Request timeout       | 600 seconds                                                  |
 | KV cache quantization | `OLLAMA_KV_CACHE_TYPE=q8_0`                                  |
 
-## LLM extraction
+## LLM categorization
 
 Each paper is sent to the model once. The model classifies the paper and extracts structured
 information for a survey on the current state of research on vector databases. The answer is a
