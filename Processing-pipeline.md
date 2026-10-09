@@ -75,7 +75,7 @@ All LLM extraction runs were performed locally on a single desktop machine.
 |-----------------------|--------------------------------------------------------------|
 | Model                 | `qwen3.8:27b` (thinking model)                               |
 | Quantization          | Q4_K_M                                                       |
-| Runtime               | Ollama <!-- add version from `ollama --version` -->          |
+| Runtime               | Ollama 0.32.14                                               |
 | Context window        | `num_ctx` estimated per paper, capped at 28,000 tokens       |
 | Input length          | Paper text truncated to 50,000 characters (about 14,500 tokens) |
 | Output length         | No `num_predict` limit; 6,000 tokens reserved for reasoning and answer |
