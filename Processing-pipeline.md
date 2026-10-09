@@ -55,7 +55,32 @@ Of 158 non-open-access papers, **90 (57%)** were retrieved.
 After downloading the 479 PDF files, including both open-access and non-open-access, the articles were categorized based on their content. To do this, all articles were loaded into a locally hosted model named GROBID. This model enables the identification of the text structure within the PDF files (e.g., introduction, main body, references, etc.) and allows this information to be saved as an XML file. By parsing the XML files, it is then possible to select only the text sections required for categorization and save them as TXT files.
 
 # LLM categorization
-The selected text files of the articles were then loaded into a locally hosted LLM (Ollama with qwen3.8:27b) to categorize their content mostly based on `research field`, `paper type` and `relevance` for the survey. Therefor a prompt was created to extract information from the specific texts and save it to a CSV file. The results of the LLM categorization are listed below:
+The selected text files of the articles were then loaded into a locally hosted LLM (Ollama with qwen3.8:27b) to categorize their content mostly based on `research field`, `paper type` and `relevance` for the survey. Therefor a prompt was created to extract information from the specific texts and save it 
+to a CSV file. The results of the LLM categorization are listed below.
+
+## Hardware and software setup
+
+All LLM extraction runs were performed locally on a single desktop machine.
+
+| Component        | Specification                                  |
+|------------------|------------------------------------------------|
+| CPU              | AMD Ryzen 7 7800X3D (8 cores / 16 threads)     |
+| GPU              | AMD Radeon RX 7900 XTX (24 GB VRAM)            |
+| RAM              | 32 GB DDR5                                     |
+| Operating system | Windows 11                                     |
+
+### LLM configuration
+
+| Setting               | Value                                                        |
+|-----------------------|--------------------------------------------------------------|
+| Model                 | `qwen3.8:27b` (thinking model)                               |
+| Quantization          | Q4_K_M                                                       |
+| Runtime               | Ollama <!-- add version from `ollama --version` -->          |
+| Context window        | `num_ctx` estimated per paper, capped at 28,000 tokens       |
+| Input length          | Paper text truncated to 50,000 characters (about 14,500 tokens) |
+| Output length         | No `num_predict` limit; 6,000 tokens reserved for reasoning and answer |
+| Request timeout       | 600 seconds                                                  |
+| KV cache quantization | `OLLAMA_KV_CACHE_TYPE=q8_0`                                  |
 
 ## Corpus composition
 
