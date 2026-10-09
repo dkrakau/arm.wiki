@@ -56,7 +56,7 @@ After downloading the 479 PDF files, including both open-access and non-open-acc
 
 # LLM categorization
 The selected text files of the articles were then loaded into a locally hosted LLM (Ollama with qwen3.8:27b) to categorize their content mostly based on `research field`, `paper type` and `relevance` for the survey. Therefor a prompt was created to extract information from the specific texts and save it 
-to a CSV file. The results of the LLM categorization are listed below.
+to a CSV file. The used hardware and software setup and all results of the LLM categorization are listed below:
 
 ## Hardware and software setup
 
