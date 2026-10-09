@@ -99,8 +99,6 @@ technology (vector indexing and similarity / nearest neighbor search).
 | Middle | Vector databases are a substantial part but not the main subject. The paper examines them in real depth, for example by comparing systems or index types, or by reporting measurements. |
 | Low    | The paper is mainly about another topic (AI, LLMs, machine learning, embeddings, a domain application). Vector databases are only used as a tool, mentioned in passing, or not addressed. |
 
-When the model is torn between two levels, it is instructed to choose the lower one.
-
 ### Extracted fields
 
 | Field                | Type   | Content |
@@ -119,9 +117,6 @@ When the model is torn between two levels, it is instructed to choose the lower 
 | `research_gaps`      | list   | Open questions and future work named by the authors |
 
 ### Prompts
-
-The prompts are shown with the category lists filled in. Lines are wrapped here for readability.
-The exact definitions are in [`extract.py`](extract.py).
 
 <details>
 <summary>System prompt</summary>
